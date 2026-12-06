@@ -19,8 +19,12 @@
       <h1 class="lockup lockup-sm" data-reveal><span class="serif">Новини</span><span class="sans">Сповіщення</span></h1>
       <p class="side" data-reveal>Що відбувається з вашими замовленнями.</p>
     </header>
-    <!-- Список сповіщень малює src/pages/notifications.js -->
-    <div id="notifications" class="mt-8" aria-live="polite"></div>
+    <!-- Панель (фільтр і «Позначити всі») та список малює src/pages/notifications.js -->
+    <div id="notifications-bar" class="mt-8 flex flex-wrap items-center justify-between gap-3"></div>
+    <div id="notifications" class="mt-4"></div>
+    <nav id="pagination" class="mt-8" aria-label="Сторінки списку сповіщень"></nav>
+    <!-- Невидимий рядок для екранних читалок: «Сповіщення видалено» тощо (читається, не показуючись) -->
+    <p id="notifications-status" class="sr-only" role="status" aria-live="polite"></p>
   </main>
   <div id="site-footer"></div>
   <noscript>
