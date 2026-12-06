@@ -5,12 +5,14 @@ import { clearSession, getUser } from '../auth/session.js'
 import { loginUrl } from '../auth/guards.js'
 import { setFlash } from '../ui/flash.js'
 import { cartCount } from '../store/cart.js'
+import { mountLazy } from '../ui/lazy.js'
 import { motionSwitch, roll } from './motion.js'
 
 // Пункти головного меню: key — назва сторінки для підсвічування поточного пункту
 export const NAV = [
   { key: 'home', href: '/', label: 'Головна' },
   { key: 'catalog', href: '/catalog.html', label: 'Каталог' },
+  { key: 'compare', href: '/compare.html', label: 'Порівняння', menuOnly: true },
   { key: 'about', href: '/about.html', label: 'Про нас' },
   { key: 'contacts', href: '/contacts.html', label: 'Контакти' },
   { key: 'faq', href: '/faq.html', label: 'Часті питання' },
@@ -20,6 +22,7 @@ export const NAV = [
 const ACCOUNT = [
   { key: 'profile', href: '/profile.html', label: 'Профіль', iconName: 'user' },
   { key: 'orders', href: '/orders.html', label: 'Мої замовлення', iconName: 'receipt' },
+  { key: 'notifications', href: '/notifications.html', label: 'Сповіщення', iconName: 'bell' },
   { key: 'wishlist', href: '/wishlist.html', label: 'Список бажань', iconName: 'heart' },
   { key: 'admin', href: '/admin/', label: 'Адмін-панель', iconName: 'gauge', adminOnly: true },
 ]
@@ -93,7 +96,7 @@ function themeToggle() {
 }
 
 /** Логотип-«замок»: Omni (засічковий) над TECH (жирний). */
-export function logo() {
+function logo() {
   return el('a', { href: '/', class: 'lockup-logo', 'aria-label': 'OmniTech — на головну' },
     el('span', { class: 'l1', 'aria-hidden': 'true' }, 'Omni'),
     el('span', { class: 'l2', 'aria-hidden': 'true' }, 'TECH'))
@@ -165,8 +168,10 @@ export function renderHeader(container, active) {
     el('div', { class: 'header-row' },
       el('div', {}, logo()),
       el('nav', { class: 'header-nav', 'aria-label': 'Основні розділи' },
-        NAV.slice(1).map((item) => el('a', { href: item.href, 'aria-current': item.key === active ? 'page' : null }, roll(item.label)))),
+        NAV.slice(1).filter((item) => !item.menuOnly).map((item) => el('a', { href: item.href, 'aria-current': item.key === active ? 'page' : null }, roll(item.label)))),
       el('div', { class: 'header-actions' },
+        // Дзвіночок сповіщень малює src/ui/notify-bell.js (1-nazar); display: contents — порожнє місце не займає
+        user && el('span', { id: 'notify-bell', class: 'contents' }),
         cartLink(active),
         themeToggle(),
         el('button', {
@@ -182,4 +187,5 @@ export function renderHeader(container, active) {
         }, roll('Меню'), icon('dots-six', 'text-lg')))),
   overlay))
   watchScroll()
+  if (user) mountLazy(() => import('../ui/notify-bell.js'), 'mountNotifyBell', container.querySelector('#notify-bell'), { user })
 }

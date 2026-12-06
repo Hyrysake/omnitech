@@ -11,7 +11,7 @@ import { setFlash } from '../ui/flash.js'
  * Перевіряємо не сам рядок, а те, як його прочитає браузер: new URL() розбирає адресу так само, як перехід,
  * тож хитрощі на зразок '/\t/evil.example' (браузер викидає табуляцію й отримує '//evil.example') не пройдуть.
  */
-export function safeNext(value) {
+function safeNext(value) {
   if (typeof value !== 'string' || !value.startsWith('/')) return '/'
   try {
     const url = new URL(value, location.origin)

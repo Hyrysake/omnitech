@@ -23,7 +23,7 @@ export function isDesktopPointer() {
 const switches = new Set()
 
 /** Вмикає або вимикає рух, запам'ятовує вибір і повідомляє ефекти подією omni:motion. */
-export function setMotion(on) {
+function setMotion(on) {
   // Кнопку, яку щойно натиснули, лишаємо на тому самому місці екрана: зміна руху може змінити висоту
   // блоків вище (закріплена розповідь, лінії), і без цього сторінка «відстрибнула» б від підвалу
   const anchor = document.activeElement?.closest?.('button') ?? null

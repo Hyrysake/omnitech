@@ -180,6 +180,16 @@ docs/docker/                       документація
 .github/workflows/docker.yml       перевірка Docker у GitHub Actions
 ```
 
+## Нові функції (лабораторна 09)
+
+Кожну функцію описує її автор у своєму файлі в `docs/features/` (так три людини не правлять один README).
+Документація проєкту: [архітектура](docs/architecture.md), [посібник розробника](docs/developer-guide.md),
+[розгортання](docs/deploy.md), [довідник API](docs/api.md), інструкції користувача в [docs/user-guide/](docs/user-guide/catalog.md).
+
+- [Відстеження замовлення та сповіщення, розгортання на Render (1-nazar)](docs/features/nazar.md)
+- [Нещодавно переглянуті, схожі товари, порівняння (2-stanislav)](docs/features/stanislav.md)
+- [Промокоди та повторне замовлення (3-andrii)](docs/features/andrii.md)
+
 ## Структура бекенду
 
 ```text

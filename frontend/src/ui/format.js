@@ -16,7 +16,7 @@ export function formatPrice(value) {
  * Такий рядок браузер прочитав би як місцевий час і зсунув би його на 2–3 години.
  * Тому дописуємо 'Z' (UTC), якщо пояса в рядку немає.
  */
-export function parseDate(value) {
+function parseDate(value) {
   const hasZone = /(Z|[+-]\d{2}:?\d{2})$/.test(value)
   return new Date(hasZone ? value : `${value}Z`)
 }

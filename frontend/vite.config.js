@@ -79,6 +79,10 @@ export default defineConfig({
         adminFeedback: page('admin/feedback.html'),
         wishlist: page('wishlist.html'),
         adminReviews: page('admin/reviews.html'),
+        // Лабораторна 09: порівняння, сповіщення, промокоди в адмінці
+        compare: page('compare.html'),
+        notifications: page('notifications.html'),
+        adminPromos: page('admin/promos.html'),
       },
     },
   },

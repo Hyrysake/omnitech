@@ -16,6 +16,7 @@ from app.core.config import settings
 from app.core.errors import error_body, register_error_handlers
 from app.core.logging import setup_logging
 from app.db.session import init_db
+from app.services import notifications, order_events
 
 
 # Логування налаштовується один раз, ще до створення застосунку (у Docker логи йдуть у stdout)
@@ -68,6 +69,11 @@ app.add_middleware(
 
 register_error_handlers(app)
 app.include_router(api_router)
+
+# Лабораторна 09: реакції на події замовлень (історія статусів, сповіщення) підписуються тут, один раз.
+# Сервіс замовлень про них не знає: він лише викликає events.emit(...)
+order_events.register()
+notifications.register()
 
 # Завантажені файли (картинки товарів) віддаються як статичні: /media/products/<ім'я>.webp
 settings.media_dir.mkdir(parents=True, exist_ok=True)

@@ -11,6 +11,8 @@ import { addToCart } from '../store/cart.js'
 import { showToast } from '../ui/toast.js'
 import { initReviewForm } from '../ui/review-form.js'
 import { heartButton, loadWishlist } from '../store/wishlist.js'
+import { trackView } from '../store/recent.js'
+import { mountLazy } from '../ui/lazy.js'
 
 const user = initPage({ active: 'catalog' })
 
@@ -52,6 +54,10 @@ async function loadProduct() {
     const [product] = await Promise.all([apiRequest(`/api/v2/products/${productId}`), loadWishlist()])
     box.removeAttribute('aria-busy')
     renderProduct(product)
+    // Лабораторна 09 (2-stanislav): запам'ятати перегляд, показати схожі й нещодавно переглянуті (поточний товар виключаємо)
+    trackView(product)
+    mountLazy(() => import('../ui/similar-strip.js'), 'mountSimilarStrip', byId('similar'), { productId })
+    mountLazy(() => import('../ui/recent-strip.js'), 'mountRecentStrip', byId('recent'), { excludeId: productId })
     reviewsSection.hidden = false
     renderSummary(product.rating)
     await loadReviews(1)
@@ -96,12 +102,15 @@ function renderProduct(product) {
         // Панель покупки: ціна й кошик в одній рамці, залипає під шапкою на широкому екрані
         el('div', { class: 'pd-buy mt-10 lg:sticky lg:top-24' },
           el('p', { class: 'pd-price' }, formatPrice(product.price)),
-          cartControls(product)),
+          cartControls(product),
+          el('div', { id: 'compare-slot', class: 'mt-4' })),
         el('ul', { class: 'pd-perks mt-10' },
           el('li', {}, icon('seal-check', 'text-xl text-gold dark:text-gold-bright'), 'Офіційна гарантія від 12 місяців'),
           el('li', {}, icon('truck', 'text-xl text-gold dark:text-gold-bright'), 'Доставка по Україні за 1-2 дні'),
           el('li', {}, icon('arrows-counter-clockwise', 'text-xl text-gold dark:text-gold-bright'), '14 днів на повернення')))))
   // Новий вміст з API: слова заголовка з'являються по одному, позиції прокрутки перераховуються
+  // Кнопка «Порівняти» (2-stanislav); render() вище створює слот заново, тож монтуємо після кожного малювання
+  mountLazy(() => import('../ui/compare-button.js'), 'mountCompareButton', byId('compare-slot'), product)
   revealIn(box)
   refreshEffects()
 }

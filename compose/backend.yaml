@@ -12,6 +12,8 @@ services:
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
       SEED_ON_START: ${SEED_ON_START:-true}
       CORS_ORIGINS: ${CORS_ORIGINS:-[]}
+      SIMILAR_PRICE_RANGE_PERCENT: ${SIMILAR_PRICE_RANGE_PERCENT:-30}
+      NOTIFICATIONS_KEEP: ${NOTIFICATIONS_KEEP:-100}
       PORT: "8000"
     volumes:
       # Іменовані томи (не bind mount): файл бази й -wal/-shm лежать у volume, права виставлені в образі

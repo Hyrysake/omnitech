@@ -45,6 +45,11 @@ class Settings(BaseSettings):
     media_dir: Path = BASE_DIR / 'media'
     max_upload_mb: int = Field(default=5, ge=1, le=50)
 
+    # Лабораторна 09. «Схожі товари» (2-stanislav): на скільки відсотків ціна може відрізнятися від ціни товару
+    similar_price_range_percent: int = Field(default=30, ge=5, le=100)
+    # Сповіщення (1-nazar): скільки останніх сповіщень зберігається на користувача (старіші видаляються)
+    notifications_keep: int = Field(default=100, ge=10, le=1000)
+
     @field_validator('log_level')
     @classmethod
     def normalize_log_level(cls, value: str) -> str:

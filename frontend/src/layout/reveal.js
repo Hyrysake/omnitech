@@ -47,7 +47,7 @@ export function splitWords(node) {
 }
 
 /** Повертає звичайний текст (без спанів), зберігаючи внутрішню розмітку (наприклад, рядки заголовка). */
-export function unsplit(node) {
+function unsplit(node) {
   const visual = node.querySelector(':scope > .rw-visual')
   if (!visual) return
   for (const word of visual.querySelectorAll('.rw')) word.replaceWith(word.textContent)

@@ -11,6 +11,8 @@ from app.routers.v1 import admin_users, auth, users
 from app.routers.v1 import categories, products, reviews, wishlist
 from app.routers.v2 import products as products_v2
 from app.routers.v1 import admin_feedback, admin_orders, admin_stats, cart, feedback, orders
+# Лабораторна 09: порожні заглушки з остаточними іменами, справжні файли замінюють їх
+from app.routers.v1 import admin_promos, notifications, order_events, promos, recommendations, reorder
 
 # Опис розділів для сторінки /docs (порядок тут = порядок розділів на сторінці)
 TAGS = [
@@ -24,6 +26,8 @@ TAGS = [
     {'name': 'Кошик', 'description': 'Розрахунок кошика (сам кошик зберігає клієнт).'},
     {'name': 'Замовлення', 'description': 'Оформлення замовлення та історія замовлень.'},
     {'name': "Зворотний зв'язок", 'description': 'Повідомлення з форми «Контакти».'},
+    {'name': 'Промокоди', 'description': 'Перевірка промокоду в кошику й під час оформлення.'},
+    {'name': 'Сповіщення', 'description': 'Сповіщення користувача всередині сайту.'},
     {'name': 'Адміністрування', 'description': 'Лише для ролі admin.'},
     {'name': 'Службові', 'description': 'Стан сервера.'},
 ]
@@ -33,16 +37,22 @@ api_v1.include_router(auth.router)
 api_v1.include_router(users.router)
 api_v1.include_router(admin_users.router)
 api_v1.include_router(categories.router)
+api_v1.include_router(recommendations.router)   # /products/compare і /products/{id}/similar: ПЕРЕД products.router
 api_v1.include_router(products.router)
 api_v1.include_router(reviews.router)
 api_v1.include_router(reviews.admin_router)
 api_v1.include_router(wishlist.router)
 api_v1.include_router(cart.router)
 api_v1.include_router(orders.router)
+api_v1.include_router(order_events.router)
+api_v1.include_router(reorder.router)
 api_v1.include_router(feedback.router)
+api_v1.include_router(promos.router)
+api_v1.include_router(notifications.router)
 api_v1.include_router(admin_orders.router)
 api_v1.include_router(admin_feedback.router)
 api_v1.include_router(admin_stats.router)
+api_v1.include_router(admin_promos.router)
 
 api_v2 = APIRouter(prefix='/v2')
 api_v2.include_router(products_v2.router)

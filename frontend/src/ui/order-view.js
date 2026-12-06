@@ -13,6 +13,8 @@ export function orderItemsTable(order) {
       { label: 'Кількість', cell: (item) => `${item.quantity} шт.`, class: 'whitespace-nowrap tabular-nums' },
       { label: 'Сума', cell: (item) => formatPrice(item.line_total), class: 'whitespace-nowrap text-right font-semibold tabular-nums', headClass: 'text-right' },
     ], order.items, `Товари замовлення №${order.id}`),
+    order.discount > 0 && el('p', { class: 'muted flex justify-between gap-4 border-t border-line px-4 pt-4 dark:border-line-dark' },
+      el('span', {}, `Знижка за промокодом ${order.promo_code}`), el('span', { class: 'tabular-nums' }, `−${formatPrice(order.discount)}`)),
     el('p', { class: 'flex justify-between gap-4 border-t border-line px-4 py-4 text-lg font-semibold dark:border-line-dark' },
       el('span', {}, 'Разом'), el('span', { class: 'tabular-nums' }, formatPrice(order.total))))
 }

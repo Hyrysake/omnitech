@@ -109,7 +109,8 @@ def check_site(backend_stub, frontend_stub):
     if frontend_stub:
         report('SKIP', 'сайт ще заглушка', 'перевірки сторінок, 404 і /media пропущено')
         return
-    codes = {p: http(p)[0] for p in ['/', '/catalog.html', '/login.html', '/register.html', '/about.html', '/admin/index.html']}
+    codes = {p: http(p)[0] for p in ['/', '/catalog.html', '/login.html', '/register.html', '/about.html', '/admin/index.html',
+                                '/compare.html', '/notifications.html', '/admin/promos.html']}
     check('публічні сторінки віддають 200', set(codes.values()) == {200}, str(codes))
     with open(os.path.join(ROOT, 'frontend', '404.html'), encoding='utf-8') as f:
         title = re.search(r'<title>(.*?)</title>', f.read()).group(1)

@@ -4,11 +4,13 @@ import { apiRequest } from '../api/client.js'
 import { loginUrl } from '../auth/guards.js'
 import { initPage } from '../layout/page.js'
 import { clearCart, getCart, removeMissing } from '../store/cart.js'
+import { clearPromo, getPromo } from '../store/promo.js'
 import { byId, el, render } from '../ui/dom.js'
 import { formatPrice } from '../ui/format.js'
 import {
   custom, email, fieldValue, length, required, setBusy, showFormError, showServerErrors, validateForm,
 } from '../ui/forms.js'
+import { promoRows, startPromo } from '../ui/promo-slot.js'
 import { renderError } from '../ui/states.js'
 
 const user = initPage({ active: 'cart' })
@@ -48,8 +50,10 @@ async function loadSummary() {
         el('li', { class: 'sum-line text-sm' },
           el('span', {}, `${line.product.name} × ${line.quantity}`),
           el('span', { class: 'shrink-0 font-semibold tabular-nums text-[var(--fg)]' }, formatPrice(line.line_total))))),
+      promoRows(),
       el('p', { class: 'sum-total' },
-        el('span', { class: 'text-sm font-semibold uppercase tracking-widest' }, 'До сплати'), el('span', { class: 'price' }, formatPrice(preview.total))))
+        el('span', { class: 'text-sm font-semibold uppercase tracking-widest' }, 'До сплати'), el('span', { id: 'sum-total', class: 'price' }, formatPrice(preview.total))))
+    startPromo({ items, subtotal: preview.total })    // поле промокоду (3-andrii) і знижка в сумі
   } catch (error) {
     renderError(summaryBox, error, loadSummary)
   }
@@ -71,11 +75,13 @@ form.addEventListener('submit', async (event) => {
         email: fieldValue(form, 'email'),
         address: fieldValue(form, 'address'),
         items: getCart(),           // лише номери й кількість: ціни сервер бере з бази
+        promo_code: getPromo()?.code ?? null,    // сервер перевіряє код ще раз і сам рахує знижку
       },
     })
     // Сторінка «Дякуємо» покаже замовлення навіть гостю (у гостя немає доступу до історії замовлень)
     sessionStorage.setItem('omnitech.lastOrder', JSON.stringify(order))
     clearCart()
+    clearPromo()
     location.replace(`/order-done.html?id=${order.id}`)
   } catch (error) {
     done()
