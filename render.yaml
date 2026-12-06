@@ -1,0 +1,47 @@
+# Blueprint для Render (лабораторна 09): два сервіси з одного репозиторію.
+# Як користуватися: Render Dashboard -> New -> Blueprint -> вибрати репозиторій. Докладно: docs/deploy.md
+#
+# Назви сервісів (omnitech-api, omnitech-web) визначають адреси https://<назва>.onrender.com.
+# Якщо така назва вже зайнята, Render додасть до адреси випадковий суфікс: тоді виправте обидві адреси нижче
+# (CORS_ORIGINS і VITE_API_URL) на справжні й зробіть Manual Deploy.
+#
+# Секретів тут немає: SECRET_KEY Render генерує сам (generateValue), решта значень не секретні.
+
+services:
+  # ---------- Сервіс A: API (FastAPI + SQLite) з Dockerfile бекенду ----------
+  - type: web
+    name: omnitech-api
+    runtime: docker
+    plan: free                      # безкоштовний план: засинає після 15 хвилин без запитів, прокидається ~1 хвилину
+    rootDir: backend                # Dockerfile лежить у backend/, і COPY app ./app рахується від цієї папки
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health    # Render вважає сервіс живим, поки ця адреса відповідає 200
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true         # Render створює випадковий ключ (256 біт) і не показує його в репозиторії
+      - key: APP_ENV
+        value: production           # JSON-логи
+      - key: LOG_LEVEL
+        value: INFO
+      - key: SEED_ON_START
+        value: "true"               # база SQLite на диску Render стирається при кожному запуску, тож демо-дані додаємо щоразу
+      - key: CORS_ORIGINS
+        # Сайт і API на різних адресах: без цього браузер заблокує запити сайту до API.
+        # Формат — JSON-список (так його читає pydantic-settings)
+        value: '["https://omnitech-web.onrender.com"]'
+      # PORT Render передає сам (за замовчуванням 10000), entrypoint контейнера читає його зі змінної оточення
+
+  # ---------- Сервіс B: сайт (Vite, статичні файли) ----------
+  - type: web
+    name: omnitech-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist       # папка, яку створює npm run build (28 HTML-сторінок)
+    envVars:
+      - key: NODE_VERSION
+        value: "22"                 # Vite 8 потребує Node 20.19+ або 22.12+ (так само, як образ node:22 у frontend/Dockerfile)
+      - key: VITE_API_URL
+        # Vite вбудовує це значення в код під час збирання, тому змінюється лише разом із новою збіркою
+        value: https://omnitech-api.onrender.com
