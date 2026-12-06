@@ -10,6 +10,7 @@ const TABS = [
   { key: 'products', href: '/admin/products.html', label: 'Товари', iconName: 'package' },
   { key: 'categories', href: '/admin/categories.html', label: 'Категорії', iconName: 'tag' },
   { key: 'orders', href: '/admin/orders.html', label: 'Замовлення', iconName: 'receipt' },
+  { key: 'promos', href: '/admin/promos.html', label: 'Промокоди', iconName: 'ticket' },
   { key: 'feedback', href: '/admin/feedback.html', label: 'Повідомлення', iconName: 'chat-circle-text' },
   { key: 'reviews', href: '/admin/reviews.html', label: 'Відгуки про товари', iconName: 'star' },
   { key: 'users', href: '/admin/users.html', label: 'Користувачі', iconName: 'users' },

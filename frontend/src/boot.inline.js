@@ -1,4 +1,4 @@
-// ЄДИНИЙ вхідний скрипт усіх 25 сторінок. Vite вставляє його в <head> замість маркера boot у коментарі HTML (див. vite.config.js),
+// ЄДИНИЙ вхідний скрипт усіх 28 сторінок. Vite вставляє його в <head> замість маркера boot у коментарі HTML (див. vite.config.js),
 // тому правити його потрібно лише тут, а не у кожному HTML-файлі.
 // Запускається ще ДО малювання сторінки, тому немає «спалаху» не тієї теми.
 // 1) Тема: вибір користувача або тема операційної системи.
@@ -12,7 +12,7 @@
   var motionOn = motion ? motion === 'on' : !matchMedia('(prefers-reduced-motion: reduce)').matches
   var path = location.pathname
   var admin = path.indexOf('/admin') === 0
-  var calm = /(cart|checkout|login|register|profile|orders?|order-done|wishlist)\.html$/.test(path)
+  var calm = /(cart|checkout|login|register|profile|orders?|order-done|wishlist|notifications)\.html$/.test(path)
   root.classList.add('js', motionOn ? 'motion-on' : 'motion-off')
   root.dataset.mode = admin ? 'admin' : calm ? 'calm' : 'full'
   // Розповідь на головній буде закріплена (scroll-fx.js): розкладку й місце під неї ставимо одразу, до першого кадру,

@@ -11,6 +11,8 @@ from app.models.review import Review
 from app.models.wishlist import WishlistItem
 from app.models.order import Order, OrderItem, OrderStatus
 from app.models.feedback import Feedback
+# Лабораторна 09: нові таблиці лише в цих модулях (заглушки в базі, справжні файли пишуть власники)
+from app.models import notification, order_event, promo  # noqa: F401
 
 __all__ = [
     'User',

@@ -10,8 +10,10 @@ import { renderPagination } from '../ui/pagination.js'
 import { productCard } from '../ui/product-card.js'
 import { renderCardSkeletons, renderEmpty, renderError, doneLoading } from '../ui/states.js'
 import { loadWishlist } from '../store/wishlist.js'
+import { mountLazy } from '../ui/lazy.js'
 
 initPage({ active: 'catalog' })
+mountLazy(() => import('../ui/recent-strip.js'), 'mountRecentStrip', byId('recent'), {})
 
 const form = byId('filters')
 const list = byId('products')

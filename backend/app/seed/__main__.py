@@ -13,12 +13,16 @@ from app.db.session import SessionLocal, engine, init_db
 from app.seed.users import seed_users
 from app.seed.catalog import seed_catalog
 from app.seed.orders import seed_orders
+from app.seed.promos import seed_promos
+from app.seed.notifications import seed_notifications
 
 # Порядок важливий: замовлення посилаються на товари й користувачів, тому вони останні
 SEEDERS = [
     seed_users,
     seed_catalog,
     seed_orders,
+    seed_promos,           # Лабораторна 09: 3-andrii (коди OMNI10 і WELCOME)
+    seed_notifications,    # Лабораторна 09: 1-nazar (сповіщення й історія статусів; після замовлень)
 ]
 
 

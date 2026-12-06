@@ -8,10 +8,12 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core import events
 from app.core.errors import NotFoundError, UnprocessableError
 from app.db.pagination import PageParams, paginate
 from app.models import Order, OrderItem, OrderStatus, Product, User
 from app.schemas.order import MAX_QUANTITY, CartItemIn, OrderCreate
+from app.services import promos as promos_service
 
 
 def order_total(prices_and_quantities) -> int:
@@ -59,21 +61,33 @@ def create_order(db: Session, data: OrderCreate, user: User | None) -> Order:
         raise NotFoundError(f'Товару №{missing[0]} уже немає в каталозі. Оновіть кошик.')
     items = [OrderItem(product_id=product_id, quantity=quantity, price=products[product_id].price)
              for product_id, quantity in merged.items()]
+    subtotal = order_total((item.price, item.quantity) for item in items)
+    # Промокод перевіряє сервер ще раз (клієнту довіряти не можна): None — коду немає, інакше {'code', 'discount'}
+    applied = promos_service.quote(db, data.promo_code, subtotal, user)
+    discount = applied['discount'] if applied else 0
     order = Order(
         user_id=user.id if user else None,
         customer_name=data.customer_name, phone=data.phone, email=data.email, address=data.address,
-        total=order_total((item.price, item.quantity) for item in items),
+        total=subtotal - discount,
         items=items,
     )
     db.add(order)
+    if applied:
+        db.flush()                                   # потрібен номер замовлення для запису про промокод
+        promos_service.record(db, order, applied)    # у ТІЙ САМІЙ транзакції: або все разом, або нічого
     db.commit()
     db.refresh(order)
+    promos_service.annotate(db, [order])
+    # Подія після commit: підписники (сповіщення, історія) не можуть зіпсувати оформлення замовлення
+    events.emit('order_created', db=db, order=order)
     return order
 
 
 def list_user_orders(db: Session, user: User, params: PageParams) -> dict:
     statement = select(Order).where(Order.user_id == user.id).order_by(Order.created_at.desc(), Order.id.desc())
-    return paginate(db, statement, params)
+    page = paginate(db, statement, params)
+    promos_service.annotate(db, page['items'])
+    return page
 
 
 def get_user_order(db: Session, user: User, order_id: int) -> Order:
@@ -81,6 +95,7 @@ def get_user_order(db: Session, user: User, order_id: int) -> Order:
     order = db.get(Order, order_id)
     if order is None or order.user_id != user.id:
         raise NotFoundError('Замовлення не знайдено.')
+    promos_service.annotate(db, [order])
     return order
 
 
@@ -91,21 +106,27 @@ def list_orders(db: Session, params: PageParams, status: OrderStatus | None = No
     statement = select(Order).order_by(Order.created_at.desc(), Order.id.desc())
     if status is not None:
         statement = statement.where(Order.status == status)
-    return paginate(db, statement, params)
+    page = paginate(db, statement, params)
+    promos_service.annotate(db, page['items'])
+    return page
 
 
 def get_order(db: Session, order_id: int) -> Order:
     order = db.get(Order, order_id)
     if order is None:
         raise NotFoundError('Замовлення не знайдено.')
+    promos_service.annotate(db, [order])
     return order
 
 
 def set_status(db: Session, order_id: int, status: OrderStatus) -> Order:
     order = get_order(db, order_id)
+    old_status = order.status
     order.status = status
     db.commit()
     db.refresh(order)
+    if status != old_status:      # той самий статус вдруге — не подія (не буде зайвого сповіщення)
+        events.emit('order_status_changed', db=db, order=order, old_status=old_status, new_status=status)
     return order
 
 

@@ -51,6 +51,8 @@ class OrderCreate(CartIn):
     phone: Phone
     email: Email
     address: Annotated[str, Field(min_length=5, max_length=300, examples=['м. Луцьк, вул. Лесі Українки, 12'])]
+    # Лабораторна 09: промокод (необов'язковий). Чи він діє, вирішує services/promos.py
+    promo_code: Annotated[str | None, Field(default=None, max_length=40, examples=['OMNI10'])]
 
 
 class OrderItemOut(OutputModel):
@@ -68,10 +70,13 @@ class OrderOut(OutputModel):
     phone: str
     email: str
     address: str
-    total: int
+    total: int = Field(description='До сплати, грн (вже зі знижкою)')
     status: OrderStatus
     created_at: datetime
     items: list[OrderItemOut]
+    # Лабораторна 09: ці два поля заповнює services/promos.annotate(); без промокоду вони 0 і null
+    discount: int = Field(default=0, description='Знижка за промокодом, грн')
+    promo_code: str | None = Field(default=None, description='Застосований промокод')
 
 
 class OrderStatusUpdate(InputModel):

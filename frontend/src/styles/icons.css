@@ -257,3 +257,101 @@
 .ph-fill.ph-watch:before { content: "\e4e6"; }
 .ph-fill.ph-wifi-slash:before { content: "\e4f2"; }
 .ph-fill.ph-x:before { content: "\e4f6"; }
+
+/* Лабораторна 09: іконки для сповіщень, порівняння, промокодів і стрічки замовлення (правила з пакета Phosphor, MIT) */
+.ph.ph-bell:before {
+  content: "\e0ce";
+}
+.ph.ph-bell-ringing:before {
+  content: "\e5e8";
+}
+.ph.ph-scales:before {
+  content: "\e750";
+}
+.ph.ph-ticket:before {
+  content: "\e490";
+}
+.ph.ph-clock-counter-clockwise:before {
+  content: "\e1a0";
+}
+.ph.ph-x-circle:before {
+  content: "\e4f8";
+}
+.ph.ph-percent:before {
+  content: "\e3b6";
+}
+.ph.ph-minus:before {
+  content: "\e32a";
+}
+.ph.ph-plus-circle:before {
+  content: "\e3d6";
+}
+.ph.ph-arrow-counter-clockwise:before {
+  content: "\e038";
+}
+.ph.ph-hourglass:before {
+  content: "\e2b2";
+}
+.ph.ph-gift:before {
+  content: "\e276";
+}
+.ph.ph-cube:before {
+  content: "\e1da";
+}
+.ph.ph-check-square:before {
+  content: "\e186";
+}
+.ph.ph-bag:before {
+  content: "\e0b0";
+}
+.ph.ph-clock-clockwise:before {
+  content: "\e19e";
+}
+.ph-fill.ph-bell:before {
+  content: "\e0ce";
+}
+.ph-fill.ph-bell-ringing:before {
+  content: "\e5e8";
+}
+.ph-fill.ph-scales:before {
+  content: "\e750";
+}
+.ph-fill.ph-ticket:before {
+  content: "\e490";
+}
+.ph-fill.ph-clock-counter-clockwise:before {
+  content: "\e1a0";
+}
+.ph-fill.ph-x-circle:before {
+  content: "\e4f8";
+}
+.ph-fill.ph-percent:before {
+  content: "\e3b6";
+}
+.ph-fill.ph-minus:before {
+  content: "\e32a";
+}
+.ph-fill.ph-plus-circle:before {
+  content: "\e3d6";
+}
+.ph-fill.ph-arrow-counter-clockwise:before {
+  content: "\e038";
+}
+.ph-fill.ph-hourglass:before {
+  content: "\e2b2";
+}
+.ph-fill.ph-gift:before {
+  content: "\e276";
+}
+.ph-fill.ph-cube:before {
+  content: "\e1da";
+}
+.ph-fill.ph-check-square:before {
+  content: "\e186";
+}
+.ph-fill.ph-bag:before {
+  content: "\e0b0";
+}
+.ph-fill.ph-clock-clockwise:before {
+  content: "\e19e";
+}

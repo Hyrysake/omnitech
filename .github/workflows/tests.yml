@@ -31,3 +31,29 @@ jobs:
       - name: Запустити тести
         # --cov-fail-under=80: якщо покриття впаде нижче 80 %, перевірка стане червоною
         run: pytest -v --cov=app --cov-report=term-missing --cov-fail-under=80
+
+  # Лабораторна 09: тести сайту (node:test) і перевірка, що сайт збирається
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Отримати код
+        uses: actions/checkout@v5
+
+      - name: Встановити Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Встановити пакети
+        run: npm ci
+
+      - name: Запустити тести
+        run: npm test
+
+      - name: Зібрати сайт
+        run: npm run build

@@ -5,7 +5,7 @@
 export const API_URL = (import.meta.env.VITE_API_URL ?? 'http://127.0.0.1:8000').replace(/\/+$/, '')
 
 // Картинка-заглушка з папки public: показуємо, коли в товару немає фото або воно не завантажилось
-export const PLACEHOLDER_IMAGE = '/placeholder.svg'
+const PLACEHOLDER_IMAGE = '/placeholder.svg'
 
 /**
  * Повна адреса картинки товару.

@@ -5,6 +5,7 @@ import { getCart, MAX_QUANTITY, removeFromCart, removeMissing, setQuantity } fro
 import { byId, el, icon, render } from '../ui/dom.js'
 import { formatPrice, plural } from '../ui/format.js'
 import { productImage } from '../ui/product-card.js'
+import { promoRows, startPromo } from '../ui/promo-slot.js'
 import { renderEmpty, renderError, renderLineSkeletons, doneLoading } from '../ui/states.js'
 
 initPage({ active: 'cart' })
@@ -50,6 +51,7 @@ async function loadCart({ quiet = false } = {}) {
     render(box, el('div', { class: 'grid gap-8 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-14' },
       el('ul', { class: 'space-y-4', 'aria-label': 'Товари в кошику' }, preview.lines.map(cartLine)),
       summary(preview)))
+    startPromo({ items, subtotal: preview.total })    // поле промокоду (3-andrii) і знижка в сумі
   } catch (error) {
     if (isAbort(error)) return
     renderError(box, error, () => loadCart())
@@ -93,9 +95,10 @@ function summary(preview) {
     el('p', { class: 'sum-line' },
       el('span', {}, `${preview.count} ${plural(preview.count, ['товар', 'товари', 'товарів'])}`),
       el('span', { class: 'tabular-nums' }, formatPrice(preview.total))),
+    promoRows(),
     el('p', { class: 'sum-line' }, el('span', {}, 'Доставка'), el('span', {}, 'за тарифами перевізника')),
     el('p', { class: 'sum-total' },
-      el('span', { class: 'text-sm font-semibold uppercase tracking-widest' }, 'До сплати'), el('span', { class: 'price' }, formatPrice(preview.total))),
+      el('span', { class: 'text-sm font-semibold uppercase tracking-widest' }, 'До сплати'), el('span', { id: 'sum-total', class: 'price' }, formatPrice(preview.total))),
     el('a', { href: '/checkout.html', class: 'btn btn-primary min-h-12 w-full' }, 'Оформити замовлення', icon('arrow-right')),
     el('a', { href: '/catalog.html', class: 'btn btn-secondary w-full' }, 'Продовжити покупки'))
 }

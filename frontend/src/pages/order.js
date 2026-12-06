@@ -6,6 +6,7 @@ import { initPage } from '../layout/page.js'
 import { refreshEffects, revealIn } from '../layout/effects.js'
 import { byId, el, render } from '../ui/dom.js'
 import { formatDateTime } from '../ui/format.js'
+import { mountLazy } from '../ui/lazy.js'
 import { statusBadge } from '../ui/order-status.js'
 import { customerDetails, orderItemsTable } from '../ui/order-view.js'
 import { renderError, renderLineSkeletons, renderNotFound, doneLoading } from '../ui/states.js'
@@ -39,7 +40,13 @@ async function loadOrder() {
           el('p', { class: 'mt-3' }, `Оформлено ${formatDateTime(order.created_at)}`))),
       el('div', { class: 'grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-10' },
         orderItemsTable(order),
-        customerDetails(order)))
+        customerDetails(order)),
+      // Гачки Лабораторної 09: стрічку відстеження малює src/ui/order-timeline.js (1-nazar),
+      // кнопку «Повторити замовлення» — src/ui/reorder-button.js (3-andrii)
+      el('section', { id: 'order-timeline', class: 'mt-10', 'aria-label': 'Відстеження замовлення' }),
+      el('div', { id: 'order-actions', class: 'mt-6 flex flex-wrap gap-3' }))
+    mountLazy(() => import('../ui/order-timeline.js'), 'mountOrderTimeline', byId('order-timeline'), { order })
+    mountLazy(() => import('../ui/reorder-button.js'), 'mountReorderButton', byId('order-actions'), { order })
     revealIn(box)
     refreshEffects()
   } catch (error) {

@@ -7,6 +7,7 @@ import { addToCart } from '../store/cart.js'
 import { showToast } from './toast.js'
 import { heartButton } from '../store/wishlist.js'
 import { illustration, kindForProduct } from './illustrations.js'
+import { mountLazy } from './lazy.js'
 
 /**
  * Чи є в товару справжнє фото. Демо-дані посилаються на випадкові фото-заглушки (picsum.photos),
@@ -32,6 +33,9 @@ export function productImage(product, extraClass = '') {
 }
 
 export function productCard(product) {
+  // Місце під кнопку «Порівняти» (її малює src/ui/compare-button.js, 2-stanislav)
+  const compareSlot = el('div', { class: 'absolute left-3 top-3', 'data-compare-slot': '' })
+  mountLazy(() => import('./compare-button.js'), 'mountCompareButton', compareSlot, product)
   return el('article', { class: 'pcard group' },
     // Уся верхня частина картки — посилання на сторінку товару; номер товару передаємо в адресі (?id=5)
     el('a', { href: `/product.html?id=${product.id}`, class: 'block' },
@@ -44,6 +48,7 @@ export function productCard(product) {
             ? [stars(product.rating.average, 'text-sm'), el('span', { class: 'tabular-nums' }, `(${product.rating.count})`)]
             : 'Ще немає відгуків'))),
     el('div', { class: 'absolute right-3 top-3 rounded-full bg-card/85 backdrop-blur dark:bg-coal/85' }, heartButton(product)),
+    compareSlot,
     el('div', { class: 'mt-auto flex items-center justify-between gap-3 px-5 pb-5 pt-2' },
       el('p', { class: 'pcard-price' }, formatPrice(product.price)),
       el('button', {
